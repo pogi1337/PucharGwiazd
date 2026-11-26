@@ -259,7 +259,7 @@
 
     .schedule-filters {
       display: flex;
-      gap: 1rem;
+      gap: 0.8rem;
       margin-bottom: 2rem;
       flex-wrap: wrap;
     }
@@ -606,6 +606,7 @@
       gap: 0.8rem;
       align-items: center;
       margin-bottom: 0.3rem;
+      flex-wrap: wrap;
     }
 
     .match-scorers-view {
@@ -688,6 +689,7 @@
       padding: 1rem 0;
       justify-content: flex-start;
       align-items: center;
+      -webkit-overflow-scrolling: touch;
     }
 
     .bracket-round {
@@ -745,7 +747,7 @@
     }
 
     .modal {
-      background: rgba(15, 28, 46, 0.9);
+      background: rgba(15, 28, 46, 0.95);
       padding: 2.5rem;
       border-radius: 16px;
       width: 90%; max-width: 500px;
@@ -783,10 +785,18 @@
       flex-wrap: wrap; gap: 1rem; backdrop-filter: blur(12px);
     }
 
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 1rem;
+    }
+
     table {
-      width: 100%; border-collapse: collapse; margin-top: 1rem;
+      width: 100%; border-collapse: collapse;
       background: var(--secondary); border-radius: 12px; overflow: hidden;
       border: 1px solid var(--border-color); backdrop-filter: blur(12px);
+      min-width: 500px;
     }
 
     th, td { padding: 0.9rem 1rem; text-align: center; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; }
@@ -799,19 +809,103 @@
       font-size: 0.9rem; backdrop-filter: blur(12px);
     }
 
+    /* MEDIA QUERIES DLA TELEFONÓW */
     @media (max-width: 768px) {
+      .nav-container {
+        padding: 0.8rem 1rem;
+      }
       .nav-links {
         display: none; flex-direction: column; position: absolute;
         top: 100%; left: 0; width: 100%; background: var(--header-bg);
         padding: 1.5rem; border-bottom: 1px solid var(--accent); backdrop-filter: blur(16px);
+        gap: 1.2rem;
+        text-align: center;
       }
       .nav-links.active { display: flex; }
       .hamburger { display: block; }
-      .hero h1 { font-size: 2.2rem; }
-      .timer-container { gap: 0.5rem; }
-      .time-box { min-width: 70px; padding: 0.8rem 0.5rem; }
-      .history-grid { grid-template-columns: 1fr 1fr; }
+
+      .auth-buttons {
+        gap: 0.4rem;
+      }
+
+      .btn {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+      }
+
+      .main-container {
+        padding: 1rem 0.8rem;
+      }
+
+      .hero {
+        padding: 2.5rem 1rem 2rem;
+      }
+
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+
+      .timer-container { gap: 0.4rem; }
+      .time-box { min-width: 65px; padding: 0.6rem 0.4rem; }
+      .time-box span { font-size: 1.5rem; }
+      .time-box label { font-size: 0.7rem; }
+
+      .history-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
       .history-card.main-editions { transform: none; }
+      .history-number { font-size: 1.8rem; }
+      .history-card.main-editions .history-number { font-size: 2.2rem; }
+
+      .match-card {
+        padding: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .match-card > div:last-child {
+        text-align: left !important;
+        margin-top: 0.4rem;
+      }
+
+      .match-teams {
+        font-size: 1rem;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .match-score {
+        padding: 0.2rem 0.6rem;
+        font-size: 1.1rem;
+      }
+
+      .card {
+        padding: 1.2rem;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+      }
+
+      .member-box.main-editions {
+        transform: none !important;
+      }
+
+      .story-section {
+        padding: 20px !important;
+      }
+
+      .modal {
+        padding: 1.5rem;
+        width: 95%;
+      }
+
+      .schedule-filters {
+        justify-content: center;
+      }
+
+      .filter-btn {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.85rem;
+      }
     }
   </style>
 </head>
@@ -825,24 +919,26 @@
         <i class="fa-solid fa-trophy" id="fallbackIcon" style="display: none;"></i>
         PUCHAR GWIAZD
       </div>
-      <button class="hamburger" onclick="toggleMenu()">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a onclick="switchTab('home')" class="active" id="navHome">Strona Główna</a></li>
-        <li><a onclick="switchTab('schedule')" id="navSchedule">Terminarz</a></li>
-        <li><a onclick="switchTab('rules')" id="navRules">Regulamin</a></li>
-        <li><a onclick="switchTab('teams')" id="navTeams">Drużyny</a></li>
-        <li><a onclick="switchTab('about')" id="navAbout">O nas</a></li>
-      </ul>
-      <div class="auth-buttons">
-        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Zmień motyw">
-          <i class="fa-solid fa-moon" id="themeIcon"></i>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <div class="auth-buttons">
+          <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Zmień motyw">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+          <button class="btn btn-outline" onclick="openModal('captainModal')"><i class="fa-solid fa-key"></i> Kapitan</button>
+          <button class="btn btn-solid" onclick="openModal('adminModal')"><i class="fa-solid fa-user-shield"></i> Admin</button>
+        </div>
+        <button class="hamburger" onclick="toggleMenu()">
+          <i class="fa-solid fa-bars"></i>
         </button>
-        <button class="btn btn-outline" onclick="openModal('captainModal')"><i class="fa-solid fa-key"></i> Kapitan</button>
-        <button class="btn btn-solid" onclick="openModal('adminModal')"><i class="fa-solid fa-user-shield"></i> Admin</button>
       </div>
     </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="switchTab('home')" class="active" id="navHome">Strona Główna</a></li>
+      <li><a onclick="switchTab('schedule')" id="navSchedule">Terminarz</a></li>
+      <li><a onclick="switchTab('rules')" id="navRules">Regulamin</a></li>
+      <li><a onclick="switchTab('teams')" id="navTeams">Drużyny</a></li>
+      <li><a onclick="switchTab('about')" id="navAbout">O nas</a></li>
+    </ul>
   </header>
 
   <!-- MAIN CONTAINER -->
@@ -940,7 +1036,7 @@
 
         <div class="card">
           <h3 id="currentGroupTitle" style="text-align: center; margin-bottom: 1rem;">Tabela - Grupa A</h3>
-          <div style="overflow-x: auto;">
+          <div class="table-responsive">
             <table>
               <thead>
                 <tr>
@@ -1070,9 +1166,9 @@
     <!-- O NAS (ŁODZIO NA ŚRODKU) -->
     <div id="about" class="tab-content">
       <div style="max-width: 1100px; margin: 0 auto;">
-        <header class="page-header" data-aos="fade-down">
-            <p>Zespół Organizacyjny</p>
-            <h2>POZNAJ NAS</h2>
+        <header class="page-header" data-aos="fade-down" style="text-align: center; margin-bottom: 2rem;">
+            <p style="color: var(--accent); font-weight: 600; text-transform: uppercase;">Zespół Organizacyjny</p>
+            <h2 style="font-size: 2.2rem; color: var(--white); font-weight: 900;">POZNAJ NAS</h2>
         </header>
 
         <div class="team-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px;">
@@ -1136,18 +1232,20 @@
 
         <div class="card">
           <h3>Aktywne Kody i Drużyny</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Kod</th>
-                <th>Drużyna</th>
-                <th>Akcje</th>
-              </tr>
-            </thead>
-            <tbody id="codesTableBody">
-              <tr><td colspan="3">Ładowanie kodów...</td></tr>
-            </tbody>
-          </table>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Drużyna</th>
+                  <th>Akcje</th>
+                </tr>
+              </thead>
+              <tbody id="codesTableBody">
+                <tr><td colspan="3">Ładowanie kodów...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -1265,18 +1363,20 @@
 
         <div class="card">
           <h3>Aktualny Skład Drużyny</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Nr</th>
-                <th>Zawodnik</th>
-                <th>Akcja</th>
-              </tr>
-            </thead>
-            <tbody id="captainPlayersTableBody">
-              <tr><td colspan="3">Brak zawodników w składzie.</td></tr>
-            </tbody>
-          </table>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nr</th>
+                  <th>Zawodnik</th>
+                  <th>Akcja</th>
+                </tr>
+              </thead>
+              <tbody id="captainPlayersTableBody">
+                <tr><td colspan="3">Brak zawodników w składzie.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -1457,6 +1557,15 @@
     window.currentFilter = 'all';
     window.currentGroup = 'Grupa A';
 
+    // Pomocnicza funkcja do sortowania meczów według daty i godziny rosnąco
+    window.sortMatchesByTime = function(matches) {
+      return matches.sort((a, b) => {
+        const dateTimeA = `${a.date || ''} ${a.time || '00:00'}`;
+        const dateTimeB = `${b.date || ''} ${b.time || '00:00'}`;
+        return dateTimeA.localeCompare(dateTimeB);
+      });
+    };
+
     onSnapshot(collection(db, "teams"), (snapshot) => {
       const publicGrid = document.getElementById('publicTeamsGrid');
       const selectA = document.getElementById('matchTeamA');
@@ -1532,6 +1641,9 @@
       snapshot.forEach((docSnap) => {
         window.allMatches.push({ id: docSnap.id, ...docSnap.data() });
       });
+      // Sortowanie meczów chronologicznie
+      window.sortMatchesByTime(window.allMatches);
+      
       renderPublicSchedule();
       renderStandings();
       if(window.currentCaptainTeamName) {
@@ -1834,6 +1946,9 @@
             roundDiv.className = 'bracket-round';
             roundDiv.innerHTML = `<div class="bracket-round-title">${stName}</div>`;
 
+            // Sortowanie meczy pucharowych po czasie
+            window.sortMatchesByTime(stagesMap[stName]);
+
             stagesMap[stName].forEach(m => {
               const scoreA = m.scoreA !== undefined ? m.scoreA : 0;
               const scoreB = m.scoreB !== undefined ? m.scoreB : 0;
@@ -1853,9 +1968,12 @@
         return;
       }
 
-      const filtered = window.currentFilter === 'all' 
+      let filtered = window.currentFilter === 'all' 
         ? window.allMatches 
         : window.allMatches.filter(m => m.stage && m.stage.includes(window.currentFilter));
+
+      // Gwarancja sortowania po czasie
+      window.sortMatchesByTime(filtered);
 
       if (filtered.length === 0) {
         scheduleContainer.innerHTML = '<div class="card"><p style="color: var(--text-dim);">Brak meczów.</p></div>';
@@ -1930,7 +2048,11 @@
     function renderCaptainSchedule(teamName) {
       const container = document.getElementById('captainTeamSchedule');
       container.innerHTML = '';
-      const teamMatches = window.allMatches.filter(m => m.teamA === teamName || m.teamB === teamName);
+      let teamMatches = window.allMatches.filter(m => m.teamA === teamName || m.teamB === teamName);
+      
+      // Sortowanie według godziny
+      window.sortMatchesByTime(teamMatches);
+
       if (teamMatches.length === 0) {
         container.innerHTML = '<p style="color: var(--text-dim);">Brak meczów dla Twojej drużyny.</p>';
         return;
@@ -2153,10 +2275,14 @@
       const container = document.getElementById('adminMatchesList');
       container.innerHTML = '';
       if (window.allMatches.length === 0) { container.innerHTML = 'Brak meczów.'; return; }
+      
+      // Sortowanie meczów w panelu admina po czasie
+      window.sortMatchesByTime(window.allMatches);
+
       window.allMatches.forEach((m) => {
         container.innerHTML += `
           <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; background: var(--secondary); border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color); flex-wrap: wrap; gap: 0.5rem;">
-            <div><strong>[${m.stage}]</strong> ${m.teamA} <span style="color: var(--accent);">${m.scoreA} : ${m.scoreB}</span> ${m.teamB}</div>
+            <div><strong>[${m.stage}]</strong> ${m.teamA} <span style="color: var(--accent);">${m.scoreA} : ${m.scoreB}</span> ${m.teamB} <span style="color: var(--text-dim); font-size: 0.85rem;">(${m.time || 'brak godz.'})</span></div>
             <div style="display: flex; gap: 0.5rem;">
               <button class="btn btn-warning" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="openEditMatchModal('${m.id}')">Wynik</button>
               <button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="deleteMatch('${m.id}')">Usuń</button>
@@ -2223,7 +2349,7 @@
 
     async function deleteMatch(id) {
       if (confirm('Usunąć mecz?')) {
-        await window.deleteDoc(window.doc(window.db, "matches", id));
+        await window.deleteDoc(window.doc(window.doc(window.db, "matches", id)));
         loadAdminMatches();
       }
     }
