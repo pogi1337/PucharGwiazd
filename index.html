@@ -284,11 +284,24 @@
 
     .hamburger {
       display: none;
-      font-size: 1.5rem;
-      background: none;
-      border: none;
-      color: var(--text-light);
+      font-size: 1.6rem;
+      background: var(--secondary);
+      border: 1px solid var(--border-color);
+      color: var(--accent);
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
       cursor: pointer;
+      z-index: 1001;
+    }
+
+    .mobile-auth {
+      display: none;
+      flex-direction: column;
+      gap: 0.8rem;
+      width: 100%;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
     }
 
     .hero {
@@ -814,24 +827,29 @@
       .nav-container {
         padding: 0.8rem 1rem;
       }
+      
+      .desktop-auth {
+        display: none !important;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .mobile-auth {
+        display: flex;
+      }
+
       .nav-links {
         display: none; flex-direction: column; position: absolute;
         top: 100%; left: 0; width: 100%; background: var(--header-bg);
         padding: 1.5rem; border-bottom: 1px solid var(--accent); backdrop-filter: blur(16px);
         gap: 1.2rem;
         text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
       }
+      
       .nav-links.active { display: flex; }
-      .hamburger { display: block; }
-
-      .auth-buttons {
-        gap: 0.4rem;
-      }
-
-      .btn {
-        padding: 0.5rem 0.8rem;
-        font-size: 0.8rem;
-      }
 
       .main-container {
         padding: 1rem 0.8rem;
@@ -919,25 +937,35 @@
         <i class="fa-solid fa-trophy" id="fallbackIcon" style="display: none;"></i>
         PUCHAR GWIAZD
       </div>
-      <div style="display: flex; align-items: center; gap: 0.5rem;">
-        <div class="auth-buttons">
-          <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Zmień motyw">
-            <i class="fa-solid fa-moon" id="themeIcon"></i>
-          </button>
+      <div style="display: flex; align-items: center; gap: 0.8rem;">
+        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Zmień motyw">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        
+        <!-- Przyciski na komputerach -->
+        <div class="auth-buttons desktop-auth">
           <button class="btn btn-outline" onclick="openModal('captainModal')"><i class="fa-solid fa-key"></i> Kapitan</button>
           <button class="btn btn-solid" onclick="openModal('adminModal')"><i class="fa-solid fa-user-shield"></i> Admin</button>
         </div>
-        <button class="hamburger" onclick="toggleMenu()">
+
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
+
     <ul class="nav-links" id="navLinks">
       <li><a onclick="switchTab('home')" class="active" id="navHome">Strona Główna</a></li>
       <li><a onclick="switchTab('schedule')" id="navSchedule">Terminarz</a></li>
       <li><a onclick="switchTab('rules')" id="navRules">Regulamin</a></li>
       <li><a onclick="switchTab('teams')" id="navTeams">Drużyny</a></li>
       <li><a onclick="switchTab('about')" id="navAbout">O nas</a></li>
+      
+      <!-- Przyciski schowane w hamburgerze na mobilce -->
+      <li class="mobile-auth">
+        <button class="btn btn-outline" style="justify-content: center;" onclick="openModal('captainModal'); toggleMenu();"><i class="fa-solid fa-key"></i> Kapitan</button>
+        <button class="btn btn-solid" style="justify-content: center;" onclick="openModal('adminModal'); toggleMenu();"><i class="fa-solid fa-user-shield"></i> Admin</button>
+      </li>
     </ul>
   </header>
 
@@ -2349,7 +2377,7 @@
 
     async function deleteMatch(id) {
       if (confirm('Usunąć mecz?')) {
-        await window.deleteDoc(window.doc(window.doc(window.db, "matches", id)));
+        await window.deleteDoc(window.doc(window.db, "matches", id));
         loadAdminMatches();
       }
     }
